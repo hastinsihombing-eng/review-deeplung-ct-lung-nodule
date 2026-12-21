@@ -53,6 +53,7 @@ Untuk klasifikasi nodul, kombinasi seluruh fitur dengan GBM menghasilkan akurasi
 
 ### Ide mini project
 Buat eksperimen terbatas untuk membandingkan klasifikasi nodul menggunakan fitur 3D DPN saja dengan fitur gabungan (DPN, ukuran nodul, dan piksel) pada subset LIDC-IDRI. Gunakan pemisahan data berdasarkan pasien dan laporkan akurasi, sensitivitas, spesifisitas, serta F1-score. Hasil eksperimen diposisikan sebagai evaluasi akademik, bukan alat diagnosis.
+
 Catatan penting: angka 90,44% merujuk pada klasifikasi nodul dengan fitur gabungan dalam eksperimen paper, bukan jaminan performa klinis umum.
 
 ## Uji Coba di Google Colab
