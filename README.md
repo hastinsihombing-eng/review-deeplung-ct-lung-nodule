@@ -23,8 +23,6 @@ IEEE WACV.
 
 ## Catatan Review
 
-## Catatan Review
-
 ### Tujuan dan kontribusi paper
 DeepLung menggabungkan dua tahap: mendeteksi kandidat nodul pada CT paru, lalu mengklasifikasikan nodul sebagai benign atau malignant. Kontribusi utamanya adalah penggunaan 3D Faster R-CNN dengan 3D Dual Path Network (DPN) untuk deteksi, serta klasifikasi yang menggabungkan fitur DPN, ukuran nodul, dan piksel CT menggunakan Gradient Boosting Machine (GBM).
 
