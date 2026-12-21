@@ -2,7 +2,31 @@
 Review paper DeepLung untuk deteksi dan klasifikasi nodul paru pada citra CT
 
 # Review DeepLung: Deteksi dan Klasifikasi Nodul Paru
+## Catatan Review
 
+### Tujuan dan kontribusi paper
+DeepLung menggabungkan dua tahap: mendeteksi kandidat nodul pada CT paru, lalu mengklasifikasikan nodul sebagai benign atau malignant. Kontribusi utamanya adalah penggunaan 3D Faster R-CNN dengan 3D Dual Path Network (DPN) untuk deteksi, serta klasifikasi yang menggabungkan fitur DPN, ukuran nodul, dan piksel CT menggunakan Gradient Boosting Machine (GBM).
+
+### Dataset dan evaluasi
+Paper menggunakan LUNA16 untuk evaluasi deteksi nodul dan LIDC-IDRI untuk klasifikasi. Evaluasi klasifikasi menggunakan pemisahan tingkat pasien (*patient-level split*) agar citra dari pasien yang sama tidak tercampur antara data latih dan uji. Anotasi LIDC-IDRI juga memiliki tingkat ketidakpastian karena dibuat oleh beberapa ahli radiologi.
+
+### Hasil utama
+Untuk klasifikasi nodul, kombinasi seluruh fitur dengan GBM menghasilkan akurasi 90,44% pada evaluasi yang dilaporkan paper. Pada diagnosis tingkat pasien dari sistem otomatis, akurasi yang dilaporkan adalah 81,41% pada CT yang dipilih untuk perbandingan. Kedua angka ini mengukur tugas dan subset evaluasi yang berbeda, jadi tidak dapat dibandingkan langsung.
+
+### Kelebihan
+- Memanfaatkan konteks volumetrik 3D pada citra CT.
+- Memisahkan tahap deteksi dan klasifikasi sehingga alur sistem mudah dipahami.
+- Menggabungkan fitur hasil deep learning dengan ukuran nodul dan piksel mentah.
+
+### Keterbatasan
+- Pemrosesan 3D membutuhkan komputasi dan memori besar.
+- Hasil pada dataset publik belum membuktikan performa yang sama pada populasi dan alur klinis rumah sakit.
+- Label benign/malignant dapat mengandung ketidakpastian; akurasi saja belum cukup untuk menilai kesiapan klinis.
+- Repositori menggunakan dependensi lama, sehingga reproduksi eksperimen mungkin memerlukan penyesuaian lingkungan.
+
+### Ide mini project
+Buat eksperimen terbatas untuk membandingkan klasifikasi nodul menggunakan fitur 3D DPN saja dengan fitur gabungan (DPN, ukuran nodul, dan piksel) pada subset LIDC-IDRI. Gunakan pemisahan data berdasarkan pasien dan laporkan akurasi, sensitivitas, spesifisitas, serta F1-score. Hasil eksperimen diposisikan sebagai evaluasi akademik, bukan alat diagnosis.
+Catatan penting: angka 90,44% merujuk pada klasifikasi nodul dengan fitur gabungan dalam eksperimen paper, bukan jaminan performa klinis umum.
 ## Permasalahan
 Analisis CT paru secara manual memerlukan waktu. Review ini membahas pendekatan otomatis untuk mendeteksi kandidat nodul paru dan mengklasifikasikannya sebagai benign atau malignant.
 
