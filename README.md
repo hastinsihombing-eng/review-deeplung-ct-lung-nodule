@@ -70,6 +70,10 @@ Catatan penting: angka 90,44% merujuk pada klasifikasi nodul dengan fitur gabung
 **Screenshot hasil uji:**  
 <img width="3024" height="1312" alt="image" src="https://github.com/user-attachments/assets/c0908bd4-c77e-4b19-8b12-f076048bfb0f" />
 
+## Insight
+Dari membaca paper, saya memahami bahwa DeepLung menggunakan dua tahap: mendeteksi kandidat nodul terlebih dahulu, lalu mengklasifikasikannya. Artinya, hasil klasifikasi juga bergantung pada keberhasilan deteksi. Saya juga belajar bahwa angka evaluasi untuk klasifikasi nodul dan diagnosis tingkat pasien menggambarkan tugas yang berbeda, sehingga tidak tepat dibandingkan langsung.
+
+Saya belum berhasil mereproduksi eksperimen tersebut di Google Colab. Kode repositori menggunakan sintaks dan dependensi lama yang tidak kompatibel dengan runtime Colab yang saya gunakan. Karena itu, pemahaman dan insight ini berdasarkan paper serta pemeriksaan kode, bukan hasil eksperimen saya sendiri.
 
 ## Batasan
 Model dibahas sebagai alat bantu penelitian, bukan pengganti diagnosis atau keputusan klinis.
