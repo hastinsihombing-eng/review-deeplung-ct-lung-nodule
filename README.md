@@ -1,7 +1,7 @@
 # review-deeplung-ct-lung-nodule
 Review paper DeepLung untuk deteksi dan klasifikasi nodul paru pada citra CT
 
-# Review DeepLung: Deteksi dan Klasifikasi Nodul Paru
+## Review DeepLung: Deteksi dan Klasifikasi Nodul Paru
 **Nama:** Hastin Tian Rioky 
 **NPM:** 1052600021
 **Mata kuliah:** Implementasi AI – Pertemuan 11
