@@ -47,6 +47,21 @@ Untuk klasifikasi nodul, kombinasi seluruh fitur dengan GBM menghasilkan akurasi
 Buat eksperimen terbatas untuk membandingkan klasifikasi nodul menggunakan fitur 3D DPN saja dengan fitur gabungan (DPN, ukuran nodul, dan piksel) pada subset LIDC-IDRI. Gunakan pemisahan data berdasarkan pasien dan laporkan akurasi, sensitivitas, spesifisitas, serta F1-score. Hasil eksperimen diposisikan sebagai evaluasi akademik, bukan alat diagnosis.
 Catatan penting: angka 90,44% merujuk pada klasifikasi nodul dengan fitur gabungan dalam eksperimen paper, bukan jaminan performa klinis umum.
 
+## Uji Coba di Google Colab
+
+**Notebook:** [Uji DeepLung di Google Colab](https://colab.research.google.com/drive/1nFTcVMAht0OA18GRH_U5Lflk0O1xXKji?usp=sharing)
+
+**Langkah dan hasil uji:**
+1. Berhasil meng-clone repositori DeepLung dari GitHub.
+2. Membuka folder repositori dan memeriksa versi Python Colab: **Python 3.13.18**.
+3. Memeriksa README repositori acuan. README menyebutkan dependensi lama, termasuk **Python 2.7** dan **PyTorch 0.1.10**.
+4. Mencoba menjalankan `python detector/main.py --help`. Perintah gagal dengan `SyntaxError: Missing parentheses in call to 'print'` pada baris `print config_training['train_data_path']`.
+
+**Kesimpulan:** Repositori berhasil diunduh, tetapi skrip DeepLung belum dapat dijalankan pada runtime Colab yang digunakan karena terdapat sintaks Python 2 yang tidak kompatibel dengan Python 3.13.18. Karena itu, saya belum memperoleh hasil prediksi model.
+
+**Screenshot hasil uji:**  
+<img width="3024" height="1312" alt="image" src="https://github.com/user-attachments/assets/c0908bd4-c77e-4b19-8b12-f076048bfb0f" />
+
 
 ## Batasan
 Model dibahas sebagai alat bantu penelitian, bukan pengganti diagnosis atau keputusan klinis.
