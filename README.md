@@ -2,6 +2,9 @@
 Review paper DeepLung untuk deteksi dan klasifikasi nodul paru pada citra CT
 
 # Review DeepLung: Deteksi dan Klasifikasi Nodul Paru
+**Nama:** Hastin Tian Rioky 
+**NPM:** 1052600021
+**Mata kuliah:** Implementasi AI – Pertemuan 11
 
 ## Permasalahan
 Analisis CT paru secara manual memerlukan waktu. Review ini membahas pendekatan otomatis untuk mendeteksi kandidat nodul paru dan mengklasifikasikannya sebagai benign atau malignant.
@@ -21,8 +24,13 @@ IEEE WACV.
 - Deteksi nodul: 3D Faster R-CNN dengan 3D Dual Path Network (DPN).
 - Klasifikasi nodul: Gradient Boosting Machine (GBM) dengan fitur dari jaringan DPN.
 
-## Catatan Review
+## Alur Proses
+1. **Data:** DeepLung menggunakan LUNA16 untuk eksperimen deteksi nodul dan LIDC-IDRI untuk eksperimen klasifikasi.
+2. **Pra-pemrosesan:** Citra CT diproses sebagai volume 3D. Untuk klasifikasi, area kandidat nodul dipotong dan dinormalisasi; paper juga menggunakan augmentasi data.
+3. **Pemodelan:** 3D Faster R-CNN dengan 3D Dual Path Network mendeteksi kandidat nodul. Selanjutnya, fitur DPN, ukuran nodul, dan piksel CT digunakan oleh Gradient Boosting Machine untuk klasifikasi.
+4. **Evaluasi:** Deteksi dievaluasi dengan metrik FROC pada LUNA16. Klasifikasi nodul menggunakan validasi silang tingkat pasien pada LIDC-IDRI. Hasil deteksi dan klasifikasi juga dievaluasi sebagai sistem diagnosis otomatis.
 
+## Catatan Review
 ### Tujuan dan kontribusi paper
 DeepLung menggabungkan dua tahap: mendeteksi kandidat nodul pada CT paru, lalu mengklasifikasikan nodul sebagai benign atau malignant. Kontribusi utamanya adalah penggunaan 3D Faster R-CNN dengan 3D Dual Path Network (DPN) untuk deteksi, serta klasifikasi yang menggabungkan fitur DPN, ukuran nodul, dan piksel CT menggunakan Gradient Boosting Machine (GBM).
 
@@ -65,3 +73,11 @@ Catatan penting: angka 90,44% merujuk pada klasifikasi nodul dengan fitur gabung
 
 ## Batasan
 Model dibahas sebagai alat bantu penelitian, bukan pengganti diagnosis atau keputusan klinis.
+
+## Sumber
+1. Zhu, W., Liu, C., Fan, W., & Xie, X. (2018). *DeepLung: Deep 3D Dual Path Nets for Automated Pulmonary Nodule Detection and Classification*. IEEE Winter Conference on Applications of Computer Vision (WACV).
+   - DOI: https://doi.org/10.1109/WACV.2018.00079
+   - Paper: https://arxiv.org/abs/1801.09555
+2. Repositori implementasi DeepLung: https://github.com/uci-cbcl/DeepLung
+3. Dataset LIDC-IDRI: https://wiki.cancerimagingarchive.net/display/Public/LIDC-IDRI
+4. Dataset LUNA16: https://luna16.grand-challenge.org/
